@@ -13,6 +13,7 @@ import 'package:roarmagic/models/user_model.dart';
 import 'package:roarmagic/network/rest_apis.dart';
 import 'package:roarmagic/utils/colors.dart';
 import 'package:roarmagic/utils/common.dart';
+import 'package:roarmagic/utils/constant.dart';
 import 'package:roarmagic/utils/model_keys.dart';
 import 'package:roarmagic/utils/string_extensions.dart';
 import 'package:roarmagic/utils/utls.dart';
@@ -590,7 +591,15 @@ class _SettingsState extends State<Settings> {
                       ),
                     ),
                     onTap: () async {
-                      await logout(context).whenComplete(() {});
+                      await logout(context).whenComplete(() {
+                        void resetInterestList() {
+                          for (var interest in interestList) {
+                            interest["ontap"] = false;
+                          }
+                        }
+
+                        resetInterestList();
+                      });
                       //           _ads.disable(_ad);
                     },
                   ),

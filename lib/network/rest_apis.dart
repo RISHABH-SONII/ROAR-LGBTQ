@@ -278,6 +278,11 @@ Future<void> saveUserData(User data, {String? token}) async {
   await appStore.setUserName(data.name.validate());
   await appStore.setAddress(data.address.validate());
 
+  // Add this line to save totalScore
+  await appStore.setTotalScore(data.totalScore.validate());
+
+  await appStore.setIsDocumentVerified(data.isDocumentVerified.validate());
+
   // Coordinates
   if (data.coordinates != null) {
     final rawCoordinates = data.coordinates as Map<dynamic, dynamic>;
@@ -344,6 +349,11 @@ Future<void> clearPreferences() async {
   await appStore.setLastName('');
   await appStore.setUserId(0);
   await appStore.setUserName('');
+
+  await appStore.setTotalScore('');
+
+  await appStore.setIsDocumentVerified(false);
+
   await appStore.setUId('');
   await appStore.setLatitude(0.0);
   await appStore.setLongitude(0.0);

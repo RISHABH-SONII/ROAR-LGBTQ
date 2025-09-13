@@ -336,7 +336,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               style: secondaryTextStyle(color: primaryColor, size: 15),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  commonLaunchUrl(PRIVACY_POLICY_URL,
+                  commonLaunchUrl(UPDATED_PRIVACY_POLICY_URL,
                       launchMode: LaunchMode.externalApplication);
                 },
             ),

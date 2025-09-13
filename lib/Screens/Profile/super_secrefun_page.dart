@@ -17,10 +17,10 @@ class SuperSecretFunPage extends StatelessWidget {
           "https://www.redbubble.com/people/this-is-a-copy/shop?artistUserame=this-is-a-copy&collections=861182&iaCode=w-dresses"
     },
     {
-      'text': 'Lilibet\'s Wardrobe',
-      'emoji': '👗',
+      'text': 'Expensive Stuff For Him',
+      'emoji': '⌚',
       "url":
-          "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&collections=2755355&iaCode=w-dresses"
+      "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=2743558&gender=gender-men&iaCode=u-tees&sortOrder=relevant"
     },
     {
       'text': 'Expensive Stuff For Her',
@@ -29,10 +29,10 @@ class SuperSecretFunPage extends StatelessWidget {
           "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=860811&iaCode=w-dresses&sortOrder=relevant"
     },
     {
-      'text': 'Expensive Stuff For Him',
-      'emoji': '⌚',
+      'text': 'Lilibet\'s Wardrobe',
+      'emoji': '👗',
       "url":
-          "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&asc=u&collections=2743558&gender=gender-men&iaCode=u-tees&sortOrder=relevant"
+      "https://www.redbubble.com/people/this-is-genuine/shop?artistUserName=this-is-genuine&collections=2755355&iaCode=w-dresses"
     },
     {
       'text': 'ROAR Merch',
@@ -61,12 +61,12 @@ class SuperSecretFunPage extends StatelessWidget {
       "url": "https://thenastycollectorsnastycollection.com/the-dressing-room/"
     },
     {
-      'text': 'Tales Of The Shitty',
+      'text': 'Tales Of The Sh*tty',
       'emoji': '📚',
       "url": "https://www.youtube.com/@talesoftheshitty"
     },
     {
-      'text': 'Tales Of The Shitty Merch',
+      'text': 'Tales Of The Sh*tty Merch',
       'emoji': '🛍️',
       "url":
           "https://www.redbubble.com/people/this-is-a-copy/shop?artistUserName=this-is-a-copy&asc=u&collections=3435183&iaCode=u-decor"

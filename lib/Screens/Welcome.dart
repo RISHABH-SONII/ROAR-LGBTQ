@@ -1,12 +1,16 @@
+import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:roarmagic/Screens/UserName.dart';
+import 'package:roarmagic/Screens/ageVerification.dart';
 import 'package:roarmagic/main.dart';
 import 'package:roarmagic/utils/colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:roarmagic/Screens/Tab.dart';
+import 'package:roarmagic/utils/common.dart';
+import 'package:roarmagic/utils/configs.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Welcome extends StatefulWidget {
@@ -99,16 +103,72 @@ class _WelcomeState extends State<Welcome> {
                           fontWeight: FontWeight.bold,
                           color: white),
                     ),
-                    subtitle: Text(
-                      "But don't bother us with your petty crap. \nYou are all provided with a block button. Use it. If it's not illegal, we don't want to hear about it. "
-                          .tr()
-                          .toString(),
-                      style: TextStyle(
-                        color: white,
-                        fontSize: 17,
+                    subtitle: RichText(
+                      text: TextSpan(
+                        children: [
+                          WidgetSpan(
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 4.0),
+                              child: Text(
+                                "But don't bother us with your petty crap. \nYou are all provided with a block button. Use it. If it's not illegal, we don't want to hear about it. "
+                                    .tr()
+                                    .toString(),
+                                style: TextStyle(
+                                  color: white,
+                                  fontSize: 17,
+                                ),
+                              ),
+                            ),
+                          ),
+                          TextSpan(
+                            text: "\n\nPrivacy-policy: ",
+                            style: TextStyle(color: white, fontSize: 17),
+                          ),
+                          TextSpan(
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () async {
+                                commonLaunchUrl(UPDATED_PRIVACY_POLICY_URL,
+                                    launchMode: LaunchMode.externalApplication);
+                                // final Uri email = Uri.parse(
+                                //     "https://sites.google.com/view/prawn-star-wannabe/home");
+                                // if (await canLaunchUrl(email)) {
+                                //   await launchUrl(email,
+                                //       mode: LaunchMode.externalApplication);
+                                // } else {
+                                //   print("Could not launch privacy-policy");
+                                // }
+                              },
+                            text: "Click-here",
+                            style: TextStyle(
+                                decoration: TextDecoration.underline,
+                                color: deepSkyBlue,
+                                fontSize: 17,
+                                overflow: TextOverflow.clip),
+                          )
+                          // TextSpan(
+                          //   recognizer: TapGestureRecognizer()
+                          //     ..onTap = () async {
+                          //       final Uri email = Uri.parse(
+                          //           "https://sites.google.com/view/prawn-star-wannabe/home");
+                          //       if (await canLaunchUrl(email)) {
+                          //         await launchUrl(email,
+                          //             mode: LaunchMode.externalApplication);
+                          //       } else {
+                          //         print("Could not launch privacy-policy");
+                          //       }
+                          //     },
+                          //   text: "Click-here",
+                          //   style: TextStyle(
+                          //       decoration: TextDecoration.underline,
+                          //       color: deepSkyBlue,
+                          //       fontSize: 17,
+                          //       overflow: TextOverflow.clip),
+                          // ),
+                        ],
                       ),
                     ),
                   ),
+
                   // Padding(
                   //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   //   child: RichText(text: TextSpan(children: [
@@ -155,53 +215,52 @@ class _WelcomeState extends State<Welcome> {
                                       primaryColor,
                                       primaryColor
                                     ])),
-                            height:
-                            MediaQuery.of(context).size.height * .065,
-                            width:
-                            MediaQuery.of(context).size.width * .75,
+                            height: MediaQuery.of(context).size.height * .065,
+                            width: MediaQuery.of(context).size.width * .75,
                             child: Center(
                                 child: Text(
-                                  "GOT IT".tr().toString(),
-                                  style: TextStyle(
-                                      fontSize: 15,
-                                      color: textColor,
-                                      fontWeight: FontWeight.bold),
-                                ))),
+                              "GOT IT".tr().toString(),
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  color: textColor,
+                                  fontWeight: FontWeight.bold),
+                            ))),
                         onTap: () async {
-                          String displayName =
-                              '${appStore.userName.validate()}';
-                          if (displayName != "") {
+                          bool isVerified = appStore.isDocumentVerified.validate();
+                          if(isVerified){
+                            String displayName =
+                                '${appStore.userName.validate()}';
+                            if (displayName != "") {
+                              Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                    builder: (context) => Tabbar(null, null),
+                                  ));
+                            } else {
+                              Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (context) => UserName()));
+                            }
+                          }else{
+                            List<CameraDescription> cameras = await availableCameras();
+                            CameraDescription frontCamera = cameras.firstWhere(
+                                  (camera) => camera.lensDirection == CameraLensDirection.front,
+                            );
+
                             Navigator.push(
-                                context,
-                                CupertinoPageRoute(
-                                  builder: (context) =>
-                                      Tabbar(null, null),
-                                ));
-                          } else {
-                            Navigator.push(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (context) => UserName()));
+                              context,
+                              CupertinoPageRoute(
+                                builder: (context) => AgeVerificationScreen(frontCamera),
+                              ),
+                            );
                           }
+
                         },
                       ),
                     ),
                   )
                 ],
-                // children: <Widget>[
-                //   // Row(
-                //   //   mainAxisAlignment: MainAxisAlignment.center,
-                //   //   children: [
-                //   //     Image.asset(
-                //   //       "asset/hookup4u-Logo-BW.png",
-                //   //       fit: BoxFit.contain,
-                //   //       height: 150,
-                //   //       width: 200,
-                //   //     ),
-                //   //   ],
-                //   // ),
-                //
-                // ],
               ),
             ),
           )),

@@ -158,6 +158,12 @@ abstract class _AppStore with Store {
   @observable
   int? lastOnline;
 
+  @observable
+  String? totalScore;
+
+  @observable
+  bool? isDocumentVerified;
+
   @action
   Future<void> setUseMaterialYouTheme(bool val,
       {bool isInitializing = false}) async {
@@ -457,5 +463,17 @@ abstract class _AppStore with Store {
       appButtonBackgroundColorGlobal = Colors.white;
       shadowColorGlobal = Colors.black12;
     }
+  }
+
+  @action
+  Future<void> setTotalScore(String? val) async {
+    totalScore = val;
+    await setValue(TOTAL_SCORE, val);
+  }
+
+  @action
+  Future<void> setIsDocumentVerified(bool? val) async {
+    isDocumentVerified = val;
+    await setValue(IS_DOCUMENT_VERIFIED, val);
   }
 }

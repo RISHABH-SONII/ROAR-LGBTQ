@@ -116,7 +116,7 @@ class TopPlayerCard extends StatelessWidget {
             ),
           ),
           subtitle: Text(
-            "Score: ${player['score'] ?? 0}",
+            "Score: ${player['totalScore'] ?? 0}",
             style: TextStyle(color: Colors.white70),
           ),
           trailing: Text(
@@ -167,7 +167,7 @@ class PlayerCard extends StatelessWidget {
             player['fullName'] ?? 'Player',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
-          subtitle: Text("Score: ${player['score'] ?? 0}"),
+          subtitle: Text("Score: ${player['totalScore'] ?? 0}"),
           trailing: Text(
             "#$rank",
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),

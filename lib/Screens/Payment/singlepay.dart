@@ -150,36 +150,6 @@ class _SinglePaymentState extends State<SinglePayment> {
           transaction: transaction, // if you need this later
         ),
       ));
-
-      // Navigator.of(context).push(MaterialPageRoute(
-      //   builder: (BuildContext context) => PaypalCheckout(
-      //     sandboxMode: true,
-      //     clientId:
-      //         "ATgQIC48zU9YSw8bkbo_dQ6FgoZilRg7xDK0eJFXofwUF0sFAUjCkbTWaZkYM7gD2bALBY0gUfnho9Za",
-      //     secretKey:
-      //         "EE14nX17oICVyUgn0nsIjJB2bB9BkUzmExVWivgNPjdcKjF5Uk0fEbCFcdjRnglvgyOv6-cd7d4SqGo6",
-      //     returnURL: "com.porn.star.wannabe://paypal/return",
-      //     cancelURL: "com.porn.star.wannabe://paypal/return",
-      //     transactions: [transaction],
-      //     note: "PAYMENT_NOTE",
-      //     onSuccess: (Map params) async {
-      //       ScaffoldMessenger.of(context)
-      //           .showSnackBar(SnackBar(content: Text(params.toString())));
-      //       print("onSuccess: $params");
-      //     },
-      //     onError: (error) {
-      //       print("onError: $error");
-      //       ScaffoldMessenger.of(context )
-      //           .showSnackBar(SnackBar(content: Text(error.toString())));
-      //       Navigator.pop(context);
-      //     },
-      //     onCancel: () {
-      //       print('cancelled:');
-      //       ScaffoldMessenger.of(context)
-      //           .showSnackBar(SnackBar(content: Text("cancelled")));
-      //     },
-      //   ),
-      // ));
     }
 
     return Scaffold(
@@ -274,7 +244,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context, "11", "10.0", "EUR");
+                      _showCurrencyDialog(context, "10", "10.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,
@@ -285,7 +255,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        'Buy 11 token £10',
+                        'Buy 10 token £10',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -299,7 +269,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                   ),
                   InkWell(
                     onTap: () {
-                      _showCurrencyDialog(context, "25", "20.0", "EUR");
+                      _showCurrencyDialog(context, "20", "20.0", "EUR");
                     },
                     child: Container(
                       alignment: Alignment.center,
@@ -310,7 +280,7 @@ class _SinglePaymentState extends State<SinglePayment> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        '25 token £20',
+                        '20 token £20',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

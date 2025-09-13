@@ -31,7 +31,7 @@ class Matches extends StatelessWidget {
       return Column(
         children: <Widget>[
           Row(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Row(
                 children: [
@@ -63,7 +63,7 @@ class Matches extends StatelessWidget {
                     ).paddingOnly(left: 6),
                 ],
               ),
-              SizedBox(width: 220),
+              SizedBox(width: 205),
               GestureDetector(
                 child: Icon(
                   Icons.more_horiz,
@@ -86,9 +86,9 @@ class Matches extends StatelessWidget {
                         // if (people == null || people.length < 2)
                         //   return const SizedBox();
 
-                        if (people.length <= 1) {
-                          return const SizedBox(); // Skip this item if there's no second person
-                        }
+                        // Skip if invalid
+                        if (people == null || people.length < 2)
+                          return const SizedBox();
 
                         final secondPerson = people.firstWhere(
                           (user) => user.id != currentUser.id,

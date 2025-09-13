@@ -212,30 +212,25 @@ class Login extends StatelessWidget {
                 children: <Widget>[
                   GestureDetector(
                     child: Text(
-                      "Privacy Policy".tr().toString(),
-                      style: TextStyle(color: primaryColor),
+                      "Privacy Policy & Terms and Conditions".tr().toString(),
+                      style: TextStyle(color: Colors.white),
                     ),
                     onTap: () => _launchURL(
-                        "https://thenastycollectorsnastycollection.com/next-gen-dates-app/"),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 10, right: 10),
-                    height: 4,
-                    width: 4,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(100),
-                        color: Colors.blue),
-                  ),
-                  GestureDetector(
-                    child: Text(
-                      "Terms & Conditions".tr().toString(),
-                      style: TextStyle(color: primaryColor),
-                    ),
-                    onTap: () => _launchURL(
-                        "https://thenastycollectorsnastycollection.com/next-gen-dates-app/"),
+                        "https://thenastycollectorsnastycollection.com/next-gen-dates-policies/"),
                   ),
                 ],
               ),
+
+              // GestureDetector(
+              //   child: Text(
+              //     "Terms & Conditions".tr().toString(),
+              //     style: TextStyle(color: primaryColor),
+              //   ),
+              //   onTap: () => _launchURL(
+              //       "https://thenastycollectorsnastycollection.com/next-gen-dates-policies/"
+              //           "https://thenastycollectorsnastycollection.com/next-gen-dates-app/"),
+              // ),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -282,50 +277,89 @@ class Login extends StatelessWidget {
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    openGmail();
+                    openGmail("nextgendates@gmail.com");
                   },
                   child: Text(
                     "nextgendates@gmail.com",
                     style: TextStyle(color: primaryColor, fontSize: 16),
                   ),
                 ),
-              )
+              ),
+              SizedBox(height: 6),
+              Center(
+                child: Text(
+                  "---- OR ----",
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+              SizedBox(height: 6),
+              Center(
+                child: GestureDetector(
+                  onTap: () {
+                    openGmail("helpline@prawnstarwannabe.com");
+                  },
+                  child: Text(
+                    "helpline@prawnstarwannabe.com",
+                    style: TextStyle(color: primaryColor, fontSize: 16),
+                  ),
+                ),
+              ),
+              SizedBox(height: 10),
             ],
           ),
         ),
       ),
-      onPopInvokedWithResult: (didP, op) {
-        _onWillPop(context);
+      onPopInvoked: (
+          didPop,
+          ) {
+        if (didPop) {
+          _onWillPop(context);
+        }
       },
     );
   }
 
-  void openGmail() async {
-    final Uri emailUri = Uri(
+  Future<void> openGmail(String emailID) async {
+    String email = emailID;
+
+    // First try Gmail app (Android/iOS default email client)
+    final Uri gmailUri = Uri(
       scheme: 'mailto',
-      path: 'nextgendates@gmail.com',
+      path: email,
+      query: encodeQueryParameters(<String, String>{
+        'subject': 'Support Request',
+      }),
     );
 
-    try {
-      // Try launching email normally first
-      if (await canLaunchUrl(emailUri)) {
+    if (await canLaunchUrl(gmailUri)) {
+      try {
         await launchUrl(
-          emailUri,
-          mode: LaunchMode.externalApplication,
+          gmailUri,
+          mode: LaunchMode.externalApplication, // Try to open Gmail app
         );
-      } else {
-        // If that fails, open Gmail app directly (optional fallback)
-        const gmailUrl =
-            'https://mail.google.com/mail/?view=cm&to=nextgendates@gmail.com';
-        if (await canLaunchUrl(Uri.parse(gmailUrl))) {
-          await launchUrl(Uri.parse(gmailUrl), mode: LaunchMode.externalApplication);
-        } else {
-          print("Gmail or default mail client is not available.");
-        }
+        return; // stop here if Gmail opened
+      } catch (e) {
+        print("Error opening Gmail app: $e");
       }
-    } catch (e) {
-      print('Error launching email: $e');
     }
+
+    // If Gmail app not available → Open Gmail in browser
+    final Uri browserUri = Uri.parse("https://mail.google.com/mail/?view=cm&fs=1&to=$email");
+    if (await canLaunchUrl(browserUri)) {
+      await launchUrl(
+        browserUri,
+        mode: LaunchMode.externalApplication,
+      );
+    } else {
+      throw 'Could not open Gmail or Browser';
+    }
+  }
+
+  String? encodeQueryParameters(Map<String, String> params) {
+    return params.entries
+        .map((e) =>
+    '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
+        .join('&');
   }
 
   Future<User> handleFacebookLogin(context) async {

@@ -43,15 +43,15 @@ class _GenderState extends State<Gender> {
               "ME".tr().toString(),
               style: TextStyle(fontSize: 40),
             ),
-            padding: EdgeInsets.only(left: 50, top: 120),
+            padding: EdgeInsets.only(left: 25, top: 120),
           ),
           100.height,
           Text(
             "You must click click the requirements to become a member of ROAR. Any attempt to circumvent out very specific requirements will contravene out terms of service and result in immediate termination of your membership."
                 .tr()
                 .toString(),
-            style: TextStyle(fontSize: 14),
-          ).paddingOnly(top: 200, left: 50, right: 50, bottom: 50),
+            style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold),
+          ).paddingOnly(top: 200, left: 25, right: 25, bottom: 50),
 
           Center(
             child: Column(

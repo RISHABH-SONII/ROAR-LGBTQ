@@ -7,6 +7,8 @@ class User {
   final String? lastName;
   final String? level;
   final DateTime? lastOnline;
+  final String? totalScore;
+  final bool? isDocumentVerified;
 
   final bool? isBlocked;
   String? address;
@@ -57,10 +59,12 @@ class User {
     this.privates,
     this.lastOnline,
     this.meta,
+    this.totalScore,
+    this.isDocumentVerified,
   });
   @override
   String toString() {
-    return ''' User: { id: $id, name: $name, email: $email, firstName: $firstName, lastName: $lastName, level: $level, lastOnline: ${lastOnline?.toIso8601String()}, isBlocked: $isBlocked, address: $address, coordinates: ${coordinates != null ? coordinates.toString() : 'null'}, interests: ${interests?.join(', ') ?? 'null'}, gender: $gender, showGender: $showGender, showAge: $showAge, showInterests: $showInterests, dob: ${dob?.toIso8601String()}, phoneNumber: $phoneNumber, maxDistance: $maxDistance, lastmsg: $lastmsg, ageRange: ${ageRange != null ? ageRange.toString() : 'null'}, about: $about, imageUrl: ${imageUrl?.join(', ') ?? 'null'}, images: ${images?.join(', ') ?? 'null'}, favorites: ${favorites?.join(', ') ?? 'null'}, distanceBW: $distanceBW, meta: ${meta != null ? meta.toString() : 'null'} } ''';
+    return ''' User: { id: $id, name: $name, email: $email, firstName: $firstName, lastName: $lastName, level: $level, lastOnline: ${lastOnline?.toIso8601String()}, isBlocked: $isBlocked, address: $address, coordinates: ${coordinates != null ? coordinates.toString() : 'null'}, interests: ${interests?.join(', ') ?? 'null'}, gender: $gender, showGender: $showGender, showAge: $showAge, showInterests: $showInterests, dob: ${dob?.toIso8601String()}, phoneNumber: $phoneNumber, maxDistance: $maxDistance, lastmsg: $lastmsg, ageRange: ${ageRange != null ? ageRange.toString() : 'null'}, about: $about, imageUrl: ${imageUrl?.join(', ') ?? 'null'}, images: ${images?.join(', ') ?? 'null'}, favorites: ${favorites?.join(', ') ?? 'null'}, distanceBW: $distanceBW, meta: ${meta != null ? meta.toString() : 'null'},, totalScore: $totalScore, isDocumentVerified: $isDocumentVerified } ''';
   }
 
   factory User.fromJson(Map<String, dynamic> doc) {
@@ -97,6 +101,8 @@ class User {
       coordinates: doc['coordinates'] ?? {},
       imageUrl:
           doc['imageUrl'] != null ? List<String>.from(doc['imageUrl']) : [],
+      totalScore: doc['totalScore'] ?? '0.0',
+      isDocumentVerified: doc['isDocumentVerified'] ?? false,
     );
   }
   Map<String, dynamic> toJson() {
@@ -131,6 +137,8 @@ class User {
     if (maxDistance != null) data['maxDistance'] = maxDistance;
     if (distanceBW != null) data['distanceBW'] = distanceBW;
     if (about != null) data['about'] = about;
+    if (totalScore != null) data['totalScore'] = totalScore;
+    if (isDocumentVerified != null) data['isDocumentVerified'] = isDocumentVerified;
 
     return data;
   }
