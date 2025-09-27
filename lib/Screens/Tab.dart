@@ -23,6 +23,7 @@ import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:roarmagic/network/rest_apis.dart';
 import 'package:roarmagic/utils/constant.dart';
 import 'package:roarmagic/utils/initio.dart';
+import 'package:roarmagic/utils/low_score_dialogue.dart';
 import 'package:roarmagic/utils/model_keys.dart';
 import 'package:roarmagic/utils/utls.dart';
 import 'Chat/home_screen.dart';
@@ -127,8 +128,42 @@ class TabbarState extends State<Tabbar> with SingleTickerProviderStateMixin {
     getUserList();
     getLikedByList();
     configurePushNotification(currentUser!);
+
+    _checkTotalScoreAndShowDialog();
+
     if (mounted) setState(() {});
     return currentUser;
+  }
+
+  double parseTotalScore(String? scoreString) {
+    if (scoreString == null) return 0.0;
+    try {
+      return double.tryParse(scoreString) ?? 0.0;
+    } catch (e) {
+      return 0.0;
+    }
+  }
+
+  // In TabbarState class
+  void _checkTotalScoreAndShowDialog() {
+    if (appStore.totalScore != null) {
+      try {
+        // double score = double.tryParse(appStore.totalScore!) ?? 0.0;
+        double score = parseTotalScore(appStore.totalScore);
+        if (score <= 5.00) {
+          Future.delayed(Duration(milliseconds: 500), () {
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return LowScoreDialogue();
+              },
+            );
+          });
+        }
+      } catch (e) {
+        print('Error parsing totalScore: $e');
+      }
+    }
   }
 
   void query({String start = "0", limit = "${paginationLimit}"}) async {

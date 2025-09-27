@@ -160,7 +160,7 @@ class _SignInScreenState extends State<SignInScreen> {
         ),
         child: Column(
           children: [
-            50.height,
+            22.height,
             Column(
               children: <Widget>[
                 Image.asset(
@@ -264,7 +264,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   Widget _buildTcAcceptWidget() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         RichTextWidget(
           list: [

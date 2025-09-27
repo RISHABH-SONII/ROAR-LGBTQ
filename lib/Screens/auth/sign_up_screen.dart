@@ -265,6 +265,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 });
               },
             ),
+            10.height,
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Row(
@@ -285,9 +286,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ],
               ),
             ),
-            20.height,
+            10.height,
             _buildTcAcceptWidget(),
-            8.height,
+            20.height,
             AppButton(
               text: "signup".tr(),
               color: primaryColor,
@@ -324,7 +325,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   Widget _buildTcAcceptWidget() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         RichTextWidget(
           list: [

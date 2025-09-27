@@ -597,7 +597,6 @@ class _SettingsState extends State<Settings> {
                             interest["ontap"] = false;
                           }
                         }
-
                         resetInterestList();
                       });
                       //           _ads.disable(_ad);
@@ -703,7 +702,7 @@ class _SettingsState extends State<Settings> {
                         height: 50,
                         width: 100,
                         child: Image.asset(
-                          "asset/hookup4u-Logo-BW.png",
+                          "asset/roar_chrome.jpg",
                           fit: BoxFit.contain,
                         )),
                   )),

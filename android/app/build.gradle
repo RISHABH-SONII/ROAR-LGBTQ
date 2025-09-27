@@ -25,6 +25,7 @@ if (keystorePropertiesFile.exists()) {
 android {
  
     namespace = "com.roarbeauty"
+    compileSdkVersion 35
     compileSdk = 35
 
     compileOptions {
@@ -51,8 +52,8 @@ android {
         applicationId "com.roarbeauty"
         minSdkVersion 26
         targetSdkVersion 35
-        versionCode 17
-        versionName "2.1.2"
+        versionCode 20
+        versionName "2.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // Use code below for production build

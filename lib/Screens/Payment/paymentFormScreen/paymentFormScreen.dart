@@ -141,7 +141,7 @@ class PaymentFormScreen extends StatelessWidget {
                                 );
                               }
                             },
-                            child: Text("Pay \$${amount}"),
+                            child: Text("Pay \£${amount}"),
                           ),
                         ),
                       ],

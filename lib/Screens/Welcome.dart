@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:roarmagic/Screens/UserName.dart';
 import 'package:roarmagic/Screens/ageVerification.dart';
+import 'package:roarmagic/components/mail_opener.dart';
 import 'package:roarmagic/main.dart';
 import 'package:roarmagic/utils/colors.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -21,18 +22,20 @@ class Welcome extends StatefulWidget {
 class _WelcomeState extends State<Welcome> {
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width / 40;
+    final height = MediaQuery.of(context).size.height / 40;
     return SafeArea(
       child: Scaffold(
           backgroundColor: black,
           body: SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
+              padding: EdgeInsets.symmetric(horizontal: width, vertical: height),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   ListTile(
-                    contentPadding: EdgeInsets.all(8),
+                    contentPadding: EdgeInsets.only(bottom: 8, left: 8, right: 8, top: 8),
                     title: Text(
                       "Welcome to ROAR....\nPlease follow these House Rules."
                           .tr()
@@ -120,6 +123,50 @@ class _WelcomeState extends State<Welcome> {
                               ),
                             ),
                           ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  ListTile(
+                    contentPadding: EdgeInsets.all(8),
+                    title: Padding(
+                      padding: const EdgeInsets.only(bottom: 4.0),
+                      child: Text(
+                        "CONTACT US".tr().toString(),
+                        style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: white),
+                      ),
+                    ),
+                    subtitle: RichText(
+                      text: TextSpan(
+                        children: [
+                          WidgetSpan(
+                              child: Padding(
+                                padding: const EdgeInsets.only(bottom: 4.0),
+                                child: Text(
+                                    "Questions? Complaints? Or just want to say something cheeky?",
+                                    style: TextStyle(color: white, fontSize: 17)),
+                              )),
+                          TextSpan(
+                            text: "\nEmail: ",
+                            style: TextStyle(color: white, fontSize: 17),
+                          ),
+                          TextSpan(
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => MailOpener.openGmailCompose(
+                                email: "nextgendates@gmail.com",
+                                subject: "Support Request",
+                                body: "Hello, I need help with...",
+
+                              ),
+                            text: " nextgendates@gmail.com",
+                            style: TextStyle(
+                                color: deepSkyBlue,
+                                fontSize: 17,
+                                overflow: TextOverflow.clip),
+                          ),
                           TextSpan(
                             text: "\n\nPrivacy-policy: ",
                             style: TextStyle(color: white, fontSize: 17),
@@ -129,14 +176,6 @@ class _WelcomeState extends State<Welcome> {
                               ..onTap = () async {
                                 commonLaunchUrl(UPDATED_PRIVACY_POLICY_URL,
                                     launchMode: LaunchMode.externalApplication);
-                                // final Uri email = Uri.parse(
-                                //     "https://sites.google.com/view/prawn-star-wannabe/home");
-                                // if (await canLaunchUrl(email)) {
-                                //   await launchUrl(email,
-                                //       mode: LaunchMode.externalApplication);
-                                // } else {
-                                //   print("Could not launch privacy-policy");
-                                // }
                               },
                             text: "Click-here",
                             style: TextStyle(
@@ -145,58 +184,10 @@ class _WelcomeState extends State<Welcome> {
                                 fontSize: 17,
                                 overflow: TextOverflow.clip),
                           )
-                          // TextSpan(
-                          //   recognizer: TapGestureRecognizer()
-                          //     ..onTap = () async {
-                          //       final Uri email = Uri.parse(
-                          //           "https://sites.google.com/view/prawn-star-wannabe/home");
-                          //       if (await canLaunchUrl(email)) {
-                          //         await launchUrl(email,
-                          //             mode: LaunchMode.externalApplication);
-                          //       } else {
-                          //         print("Could not launch privacy-policy");
-                          //       }
-                          //     },
-                          //   text: "Click-here",
-                          //   style: TextStyle(
-                          //       decoration: TextDecoration.underline,
-                          //       color: deepSkyBlue,
-                          //       fontSize: 17,
-                          //       overflow: TextOverflow.clip),
-                          // ),
                         ],
                       ),
                     ),
                   ),
-
-                  // Padding(
-                  //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  //   child: RichText(text: TextSpan(children: [
-                  //     TextSpan(
-                  //       text: "\nPrivacy-policy: ",
-                  //       style: TextStyle(fontWeight: FontWeight.w700,color: white, fontSize: 18),
-                  //     ),
-                  //     TextSpan(
-                  //       recognizer: TapGestureRecognizer()
-                  //         ..onTap = () async {
-                  //           final Uri email = Uri.parse(
-                  //               "mailto:pornstarwannabedating@gmail.com");
-                  //           if (await canLaunchUrl(email)) {
-                  //             await launchUrl(email,
-                  //                 mode: LaunchMode.externalApplication);
-                  //           } else {
-                  //             print("Could not launch privacy-policy");
-                  //           }
-                  //         },
-                  //       text: "Click-here",
-                  //       style: TextStyle(
-                  //           decoration: TextDecoration.underline,
-                  //           color: deepSkyBlue,
-                  //           fontSize: 17,
-                  //           overflow: TextOverflow.clip),
-                  //     )
-                  //   ])),
-                  // ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 40, top: 50),
                     child: Align(
@@ -247,7 +238,6 @@ class _WelcomeState extends State<Welcome> {
                             CameraDescription frontCamera = cameras.firstWhere(
                                   (camera) => camera.lensDirection == CameraLensDirection.front,
                             );
-
                             Navigator.push(
                               context,
                               CupertinoPageRoute(
@@ -255,7 +245,6 @@ class _WelcomeState extends State<Welcome> {
                               ),
                             );
                           }
-
                         },
                       ),
                     ),
